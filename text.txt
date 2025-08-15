@@ -1,0 +1,76 @@
+docker exec -it kafka kafka-topics.sh \
+  --create \
+  --topic test-topic \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 \
+  --replication-factor 1
+
+
+
+You’re running a Kafka CLI command inside a Docker container to create a Kafka topic named test-topic.
+
+1. docker exec -it kafka
+
+docker exec → Run a command inside an already running Docker container.
+
+-it → Interactive terminal mode.
+
+kafka → Name (or ID) of your running Kafka container.
+This means you are telling Docker: “Open a terminal inside the Kafka container named kafka and run the following command.”
+
+
+
+2. kafka-topics.sh
+
+Kafka’s built-in script to manage topics (create, list, describe, delete).
+
+This script is stored inside the Kafka container’s /opt/bitnami/kafka/bin or similar path.
+
+3. --create
+
+Tells Kafka to create a new topic.
+
+
+
+4. --topic test-topic
+
+--topic → The name of the topic you want to create.
+
+test-topic → Topic name.
+Think of it as a category or channel for messages.
+
+5. --bootstrap-server localhost:9092
+
+The Kafka broker address to connect to.
+localhost:9092 means:
+Host: localhost (inside the container’s perspective).
+Port: 9092 (Kafka default listener port).
+This tells the CLI where the Kafka cluster is running.
+
+
+
+6. --partitions 1
+Number of partitions for this topic.
+Partitions split messages across brokers for scalability and parallelism.
+Here it’s 1, meaning all messages go into one partition.
+
+
+7. --replication-factor 1
+Number of copies of the partition across brokers for fault tolerance.
+Here 1 means no replication — only one copy exists.
+
+
+What Happens When You Run It
+The command connects to Kafka at localhost:9092 from inside the container.
+It sends a request to create a topic called test-topic.
+The topic will have:
+1 partition (all messages go into a single stream).
+Replication factor 1 (only 1 broker holds the partition).
+Kafka confirms creation if successful.
+
+
+If you’re running Kafka in Docker and want to access it from your host machine, 
+localhost:9092 might not work unless ports are mapped and advertised.listeners is set correctly.
+
+
+docker exec -it kafka kafka-topics.sh --create --topic test-topic --bootstrap-server localhost:9092  --partitions 1 --replication-factor
